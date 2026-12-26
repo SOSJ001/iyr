@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CalendarCheck, ShoppingBag, Droplets, Shirt, MapPin } from 'lucide-svelte';
+  import { CalendarCheck, ShoppingBag, Droplets, Shirt, MapPin, MessageCircle } from 'lucide-svelte';
   import Divider from '#lib/components/Divider.svelte';
   import ReadyBand from '#lib/components/ReadyBand.svelte';
   import { whatsappLink, messages, whatsappNumber } from '#lib/content/site';
@@ -29,7 +29,7 @@
         <h1 class="w-[282px] text-[34px] leading-[106%] md:w-auto md:whitespace-nowrap md:text-[clamp(40px,4.17vw,60px)]">TALK TO US</h1>
         <p class="w-[282px] text-base leading-[165%] md:hidden">Everything starts with a WhatsApp message. Tell us what you need and we arrange it together.</p>
         <p class="hidden max-w-[680px] text-[19px] leading-[165%] md:block">Everything at IYR Limited starts with a WhatsApp message. Book care, order a roll on, or place a clothes order.</p>
-        <a class="rounded-full bg-primary px-9 py-[18px] text-[19px] font-bold text-white no-underline transition hover:-translate-y-0.5 hover:bg-primary-dark focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-brand-blue" href={whatsappLink(messages.general)} target="_blank" rel="noreferrer">{whatsappNumber}</a>
+        <a class="inline-flex items-center gap-2.5 rounded-full bg-primary px-9 py-[18px] text-[19px] font-bold text-white no-underline transition hover:-translate-y-0.5 hover:bg-primary-dark focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-brand-blue" href={whatsappLink(messages.general)} target="_blank" rel="noreferrer"><MessageCircle size={20} color="#FFFFFF" />{whatsappNumber}</a>
         <small class="text-[13px] md:hidden">Prices vary, confirmed on WhatsApp</small>
         <small class="hidden text-[15px] md:block">Manchester. Appointments and home visits.</small>
         <Divider />
