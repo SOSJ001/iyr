@@ -87,7 +87,7 @@
 
 <section id="fashion" class="scroll-mt-8 bg-white px-6 py-[52px] md:px-16 md:py-[72px]">
   <div class="mx-auto grid max-w-[1312px] items-center gap-10 md:grid-cols-[45.7%_1fr] md:gap-[4.9%]">
-    <img use:reveal src="/fashion-demo.webp" alt="Rail of purple and blue clothes, demo photo until real photos arrive" class="h-[380px] w-full rounded-b-[26px] rounded-t-[150px] object-cover md:aspect-[600/460] md:h-auto md:rounded-[28px]" />
+    <img use:reveal src="https://images.pexels.com/photos/5418890/pexels-photo-5418890.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Stock photo of clothes hanging on a rail" class="h-[380px] w-full rounded-b-[26px] rounded-t-[150px] object-cover md:aspect-[600/460] md:h-auto md:rounded-[28px]" />
     <div class="flex min-w-0 flex-col items-start gap-6">
       <h2 class="whitespace-nowrap text-[23px] leading-[108%] md:text-[clamp(23px,3vw,48px)]">FASHION FOR THE SEASON</h2><Divider />
       <p class="max-w-[580px] text-[19px] leading-[165%]">We make fashionable clothes ourselves, in styles that suit the season and the weather. Check what is available online, or tell us what you like on WhatsApp and we will make it for you.</p>
@@ -112,11 +112,7 @@
 
 <section class="hidden bg-white px-6 py-[52px] md:block md:px-16 md:py-[72px]">
   <div class="mx-auto grid max-w-[1312px] items-center gap-10 md:grid-cols-[42.7%_1fr] md:gap-[4.9%]">
-    <div use:reveal class="flex aspect-[560/420] flex-col items-center justify-center gap-4 rounded-[26px] bg-lavender text-center">
-      <HeartHandshake size={72} class="text-primary" />
-      <h3 class="text-[30px]">A photo of Mum here</h3>
-      <p class="text-[15px]">The face behind IYR Limited</p>
-    </div>
+    <img use:reveal src="https://images.pexels.com/photos/9571272/pexels-photo-9571272.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200" alt="Stock photo placeholder, a warm smiling woman, not a photo of Mum" class="aspect-[560/420] w-full rounded-[26px] object-cover" />
     <div class="flex min-w-0 flex-col items-start gap-[22px]">
       <h2 class="whitespace-nowrap text-[23px] md:text-[clamp(34px,3.47vw,50px)]">ABOUT IYR LIMITED</h2><Divider />
       <p class="max-w-[640px] text-[19px] leading-[170%]">IYR Limited is holistic wellbeing care in Manchester, built on compassion and tender love. We look at the whole person, not just one concern.</p>

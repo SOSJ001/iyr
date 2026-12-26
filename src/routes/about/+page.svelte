@@ -43,12 +43,7 @@
   <div class="mx-auto flex max-w-[342px] flex-col items-center gap-4 md:grid md:max-w-[1312px] md:grid-cols-[42.7%_1fr] md:items-center md:gap-[4.9%]">
     <h2 class="w-full text-[23px] md:hidden">CARE WITH TENDER LOVE</h2>
     <div class="md:hidden"><Divider /></div>
-    <div use:reveal class="flex h-[380px] w-full flex-col items-center justify-center gap-2 rounded-[171px] border border-white bg-lavender text-center md:aspect-[560/460] md:h-auto md:gap-4 md:rounded-[26px] md:border-0">
-      <Camera size={44} class="text-primary md:hidden" />
-      <HeartHandshake size={72} class="hidden text-primary md:block" />
-      <p class="text-[15px] font-semibold text-ink md:font-heading md:text-[28px]">A photo of Mum here</p>
-      <p class="text-sm md:text-[15px]">The face behind IYR Limited</p>
-    </div>
+    <img use:reveal src="https://images.pexels.com/photos/9571272/pexels-photo-9571272.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200" alt="Stock photo placeholder, a warm smiling woman, not a photo of Mum" class="h-[380px] w-full rounded-[171px] object-cover md:aspect-[560/460] md:h-auto md:rounded-[26px]" />
     <div class="flex w-full flex-col items-start gap-4 md:gap-[22px]">
       <h2 class="hidden whitespace-nowrap text-[clamp(28px,3.33vw,48px)] md:block">CARE WITH TENDER LOVE</h2>
       <div class="hidden md:block"><Divider /></div>

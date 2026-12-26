@@ -6,9 +6,9 @@
   import { whatsappLink, messages } from '#lib/content/site';
   import { reveal } from '#lib/actions/reveal';
   const tiles = [
-    { title: 'Seasonal styles', bg: 'bg-lavender', mobile: 'Clothes that suit the season and the weather. Message us for what is available now.' },
-    { title: 'Made for you', bg: 'bg-sky', mobile: 'Tell us the style you like and we make it to order, in your size.' },
-    { title: 'New pieces', bg: 'bg-lavender', mobile: 'Fresh pieces are added as we make them. Ask on WhatsApp what is new.' }
+    { title: 'Seasonal styles', img: 'https://images.pexels.com/photos/8030175/pexels-photo-8030175.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1', bg: 'bg-lavender', mobile: 'Clothes that suit the season and the weather. Message us for what is available now.' },
+    { title: 'Made for you', img: 'https://images.pexels.com/photos/5830689/pexels-photo-5830689.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1', bg: 'bg-sky', mobile: 'Tell us the style you like and we make it to order, in your size.' },
+    { title: 'New pieces', img: 'https://images.pexels.com/photos/5706273/pexels-photo-5706273.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1', bg: 'bg-lavender', mobile: 'Fresh pieces are added as we make them. Ask on WhatsApp what is new.' }
   ];
   const steps = [
     { n: '1', colour: 'text-primary', title: 'See or describe', desktop: 'Pick from what is available online, or describe what you like.', mobile: 'Pick a style here, or describe what you like.' },
@@ -45,17 +45,13 @@
     <div class="grid w-full min-w-0 max-w-[342px] gap-4 md:max-w-none md:grid-cols-3 md:gap-7">
       {#each tiles as tile}
         <article use:reveal class="card-hover flex min-w-0 flex-col items-center gap-3 rounded-[26px] p-7 text-center md:h-[460px] md:justify-center md:gap-3.5 md:bg-white/40 md:backdrop-blur-[14px] {tile.bg} md:border md:border-white/90">
-          <div class="flex h-[300px] w-[min(286px,100%)] flex-col items-center justify-center gap-2 rounded-[143px] border border-white bg-white/40 md:hidden">
-            <Shirt size={44} class="text-primary" /><p class="text-sm">Clothes photo here</p>
-          </div>
-          <Shirt size={64} class="hidden text-primary md:block" />
+          <img src={tile.img} alt="Stock photo of {tile.title.toLowerCase()} clothes" class="h-[300px] w-[min(286px,100%)] rounded-[143px] object-cover md:h-[300px] md:w-full md:rounded-[26px]" />
           <h3 class="text-xl md:text-[26px]">{tile.title}</h3>
-          <p class="hidden text-sm md:block">Photo here, added later</p>
           <p class="text-base leading-[160%] md:hidden">{tile.mobile}</p>
         </article>
       {/each}
     </div>
-    <p class="hidden max-w-[900px] text-center text-[17px] leading-[165%] md:block">Real photos of our clothes will sit here. Until then, message us on WhatsApp and we will show you what is available.</p>
+    <p class="hidden max-w-[900px] text-center text-[17px] leading-[165%] md:block">Stock photos for now. Message us on WhatsApp and we will show you what is available.</p>
     <p class="w-full max-w-[342px] text-base leading-[165%] md:hidden">We make the clothes ourselves. Style, size, fabric and price are talked through on WhatsApp before we start.</p>
   </div>
 </section>
@@ -67,11 +63,7 @@
       <p class="max-w-[640px] text-[19px] leading-[170%]">We make the clothes ourselves, to your order. Tell us the style you like, the season it is for, and we will talk through size, fabric and price on WhatsApp.</p>
       <Button label="Tell us what you like" href={whatsappLink(messages.fashion)} />
     </div>
-    <div use:reveal class="flex aspect-[560/420] flex-col items-center justify-center gap-4 rounded-[26px] bg-sky">
-      <Scissors size={64} class="text-brand-blue" />
-      <p class="font-heading text-[28px] font-semibold text-ink">Making photo here</p>
-      <p class="text-[15px]">A real photo, added later</p>
-    </div>
+    <img use:reveal src="https://images.pexels.com/photos/5830689/pexels-photo-5830689.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Stock photo of hands sewing clothes on a sewing machine" class="aspect-[560/420] w-full rounded-[26px] object-cover" />
   </div>
 </section>
 

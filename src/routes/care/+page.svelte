@@ -57,11 +57,7 @@
 
 <section class="hidden bg-white px-16 py-[72px] md:block">
   <div class="mx-auto grid max-w-[1312px] items-center gap-16 md:grid-cols-[42.7%_1fr] md:gap-[4.9%]">
-    <div use:reveal class="flex aspect-[560/420] flex-col items-center justify-center gap-4 rounded-[26px] bg-sky">
-      <Camera size={64} class="text-brand-blue" />
-      <p class="font-heading text-[28px] font-semibold text-ink">Care photo here</p>
-      <p class="text-[15px]">A real photo, added later</p>
-    </div>
+    <img use:reveal src="https://images.pexels.com/photos/6663599/pexels-photo-6663599.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Stock photo of a foot care treatment" class="aspect-[560/420] w-full rounded-[26px] object-cover" />
     <div class="flex min-w-0 flex-col items-start gap-[22px]">
       <h2 class="whitespace-nowrap text-[clamp(28px,3.33vw,48px)]">AT OUR PLACE OR YOURS</h2><Divider />
       <p class="max-w-[640px] text-[19px] leading-[170%]">You can come to us in Manchester, or we can visit you at home if that is easier. Tell us what suits you when you message.</p>

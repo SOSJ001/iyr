@@ -5,9 +5,9 @@
   import { whatsappLink, messages } from '#lib/content/site';
   import { reveal } from '#lib/actions/reveal';
   const scents = [
-    { name: 'Strawberry', bg: 'bg-lavender', dot: '#EC4899', desktop: 'Sweet and cheerful. A specially blended body care roll on for everyday freshness, made by IYR Limited.', mobile: 'Sweet and cheerful. A specially blended body care roll on for everyday freshness. Price confirmed on WhatsApp.' },
-    { name: 'Vanilla', bg: 'bg-sky', dot: '#F59E0B', desktop: 'Warm and soft. A specially blended body care roll on with a gentle vanilla scent, made by IYR Limited.', mobile: 'Warm and soft. A specially blended body care roll on for everyday freshness. Price confirmed on WhatsApp.' },
-    { name: 'Fruity Touch', bg: 'bg-lavender', dot: '#2563EB', mobileDot: '#7C3AED', desktop: 'Bright and fresh. A specially blended body care roll on with a fruity touch, made by IYR Limited.', mobile: 'Bright and fresh. A specially blended body care roll on for everyday freshness. Price confirmed on WhatsApp.' }
+    { name: 'Strawberry', img: 'https://images.pexels.com/photos/7033799/pexels-photo-7033799.jpeg?auto=compress&cs=tinysrgb&w=800', alt: 'Stock photo of strawberries on a pink background', bg: 'bg-lavender', dot: '#EC4899', desktop: 'Sweet and cheerful. A specially blended body care roll on for everyday freshness, made by IYR Limited.', mobile: 'Sweet and cheerful. A specially blended body care roll on for everyday freshness. Price confirmed on WhatsApp.' },
+    { name: 'Vanilla', img: 'https://images.pexels.com/photos/6915068/pexels-photo-6915068.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200', alt: 'Stock photo of a body care oil bottle with dried flowers', bg: 'bg-sky', dot: '#F59E0B', desktop: 'Warm and soft. A specially blended body care roll on with a gentle vanilla scent, made by IYR Limited.', mobile: 'Warm and soft. A specially blended body care roll on for everyday freshness. Price confirmed on WhatsApp.' },
+    { name: 'Fruity Touch', img: 'https://images.pexels.com/photos/5945867/pexels-photo-5945867.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1', alt: 'Stock photo of tropical fruit on a pink surface', bg: 'bg-lavender', dot: '#2563EB', mobileDot: '#7C3AED', desktop: 'Bright and fresh. A specially blended body care roll on with a fruity touch, made by IYR Limited.', mobile: 'Bright and fresh. A specially blended body care roll on for everyday freshness. Price confirmed on WhatsApp.' }
   ];
   const steps = [
     { n: '1', colour: 'text-primary', title: 'Pick a scent', desktop: 'Strawberry, vanilla or fruity touch. Not sure? Ask us on WhatsApp.', mobile: 'Strawberry, vanilla or fruity touch.' },
@@ -43,10 +43,7 @@
     <h2 class="w-full max-w-[342px] text-[23px] md:w-auto md:max-w-none md:text-[clamp(32px,3.47vw,50px)]">CHOOSE YOUR SCENT</h2><Divider />
     {#each scents as scent}
       <article use:reveal class="card-hover flex w-full max-w-[342px] flex-col items-center gap-3.5 rounded-[26px] p-7 text-center md:max-w-none min-[900px]:flex-row min-[900px]:gap-12 md:p-11 min-[900px]:text-left {scent.bg}">
-        <div class="flex flex-col items-center gap-3 min-[900px]:h-[300px] min-[900px]:w-[300px] min-[900px]:shrink-0 min-[900px]:justify-center min-[900px]:rounded-[26px] min-[900px]:border min-[900px]:border-white min-[900px]:bg-white/40">
-          <span class="h-[120px] w-[120px] rounded-full min-[900px]:hidden" style="background:{scent.mobileDot ?? scent.dot}"></span><span class="hidden h-[110px] w-[110px] rounded-full min-[900px]:block" style="background:{scent.dot}"></span>
-          <p class="hidden text-sm min-[900px]:block">Product photo here</p>
-        </div>
+        <img src={scent.img} alt={scent.alt} class="h-[120px] w-[120px] rounded-full object-cover min-[900px]:h-[300px] min-[900px]:w-[300px] min-[900px]:shrink-0 min-[900px]:rounded-[26px]" />
         <div class="flex flex-col items-center gap-4 min-[900px]:items-start">
           <h3 class="text-xl md:text-[42px]">{scent.name}</h3>
           <p class="text-base leading-[160%] md:hidden">{scent.mobile}</p>
