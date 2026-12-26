@@ -22,7 +22,7 @@
       {#if open}<X size={32} />{:else}<Menu size={28} />{/if}
     </button>
   </div>
-    <nav class="menu" class:show={open} aria-label="Mobile" aria-hidden={!open} inert={!open}>
+    <nav class="menu" class:show={open} aria-label="Mobile" aria-hidden={!open}>
       <span class="orb orb-a" aria-hidden="true"></span>
       <span class="orb-slow orb orb-b" aria-hidden="true"></span>
       <span class="orb orb-c" aria-hidden="true"></span>
@@ -40,7 +40,10 @@
     </nav>
 </header>
 <style>
-  header{position:sticky;top:0;z-index:40;background:rgba(248,246,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  header{position:fixed;top:0;left:0;right:0;z-index:40}
+  .bar{background:rgba(248,246,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  :global(body){padding-top:108px}
+  @media(max-width:900px){:global(body){padding-top:78px}}
   header.open{z-index:40}
   .bar{display:flex;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px}
   .desktop{display:flex;align-items:center;gap:34px}
