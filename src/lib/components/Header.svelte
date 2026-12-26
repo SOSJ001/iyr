@@ -40,7 +40,7 @@
     </nav>
 </header>
 <style>
-  header{position:sticky;top:0;z-index:40;background:rgba(248,246,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  header{position:relative;z-index:20}
   header.open{z-index:40}
   .bar{display:flex;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px}
   .desktop{display:flex;align-items:center;gap:34px}
