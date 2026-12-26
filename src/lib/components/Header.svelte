@@ -34,7 +34,6 @@
         {/each}
         <span class="menu-line" aria-hidden="true"></span>
         <a class="menu-wa" href={whatsappLink(messages.general)} target="_blank" rel="noreferrer"><MessageCircle size={19} />Message on WhatsApp</a>
-        <span class="menu-number">WhatsApp {whatsappNumber}</span>
         <span class="menu-place">Manchester. Appointments and home visits.</span>
       </div>
     </nav>
@@ -87,7 +86,7 @@
     .menu a.menu-wa{justify-content:center;gap:9px;width:auto;padding:16px 30px;background:var(--primary);border:0;color:#fff;font-family:var(--font-body);font-size:17px;font-weight:600}
     .menu a.menu-wa :global(svg){color:#fff}
     .menu-number{font-size:14px;color:var(--body)}
-    .menu-place{font-size:13px;color:var(--body);text-align:center}
+    .menu-place{font-size:14px;font-weight:600;color:var(--primary-dark);text-align:center;padding:10px 22px;border-radius:var(--radius-pill);background:rgba(255,255,255,.88);border:1px solid #fff;box-shadow:0 10px 28px rgba(91,33,182,.22);backdrop-filter:blur(14px)}
   }
   @media(prefers-reduced-motion:reduce){.menu,.menu-inner>*,.bar{transition:none!important}}
 </style>
