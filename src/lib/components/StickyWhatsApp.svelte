@@ -6,7 +6,7 @@
 <style>
   .sticky{display:none}
   @media(max-width:900px){
-    .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px;background:rgba(248,246,255,.8);backdrop-filter:blur(14px);border-top:1px solid var(--lavender)}
+    .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px;background:rgba(248,246,255,.45);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-top:1px solid var(--lavender)}
     a{display:flex;justify-content:center;align-items:center;gap:9px;padding:15px;border-radius:var(--radius-pill);background:var(--primary-dark);color:#fff;font-weight:600;text-decoration:none}
   }
 </style>
