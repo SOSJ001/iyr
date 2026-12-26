@@ -1,0 +1,86 @@
+<script lang="ts">
+  import { page } from '$app/state';
+  import { Menu, X, MessageCircle, ArrowRight } from 'lucide-svelte';
+  import Logo from './Logo.svelte';
+  import { nav, whatsappLink, whatsappNumber, messages } from '#lib/content/site';
+  let open = $state(false);
+  $effect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  });
+</script>
+<header class:open>
+  <div class="wrap bar">
+    <Logo />
+    <nav class="desktop" aria-label="Main">
+      {#each nav as item}
+        <a class:active={page.url.pathname === item.href} href={item.href}>{item.label}</a>
+      {/each}
+      <a class="wa" href={whatsappLink(messages.general)} target="_blank" rel="noreferrer">WhatsApp us</a>
+    </nav>
+    <button class="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onclick={() => (open = !open)}>
+      {#if open}<X size={32} />{:else}<Menu size={28} />{/if}
+    </button>
+  </div>
+  {#if open}
+    <nav class="menu" aria-label="Mobile">
+      <span class="orb orb-a" aria-hidden="true"></span>
+      <span class="orb-slow orb orb-b" aria-hidden="true"></span>
+      <span class="orb orb-c" aria-hidden="true"></span>
+      <div class="menu-inner">
+        <span class="menu-divider" aria-hidden="true"><i></i><b></b><i></i></span>
+        <span class="menu-label">MENU</span>
+        <a class:active={page.url.pathname === '/'} href="/" onclick={() => (open = false)}>Home<ArrowRight size={20} /></a>
+        {#each nav as item}
+          <a class:active={page.url.pathname === item.href} href={item.href} onclick={() => (open = false)}>{item.label}<ArrowRight size={20} /></a>
+        {/each}
+        <span class="menu-line" aria-hidden="true"></span>
+        <a class="menu-wa" href={whatsappLink(messages.general)} target="_blank" rel="noreferrer"><MessageCircle size={19} />Message on WhatsApp</a>
+        <span class="menu-number">WhatsApp {whatsappNumber}</span>
+        <span class="menu-place">Manchester. Appointments and home visits.</span>
+      </div>
+    </nav>
+  {/if}
+</header>
+<style>
+  header{position:relative;z-index:20}
+  header.open{z-index:40}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px}
+  .desktop{display:flex;align-items:center;gap:34px}
+  .desktop a{padding:10px 20px;transition:background .15s ease,color .15s ease,transform .15s ease;border-radius:var(--radius-pill);font-weight:600;color:var(--ink);text-decoration:none}
+  .desktop a.active{background:var(--primary);color:#fff}
+  .desktop a:hover{background:var(--lavender);color:var(--primary-dark)}
+  .desktop a:active{background:#DDD6FE;color:#4C1D95}
+  .desktop a.active:hover{background:var(--primary-dark);color:#fff}
+  .desktop a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .desktop a.wa:hover{background:var(--primary);color:#fff;transform:translateY(-2px);box-shadow:0 12px 24px rgba(91,33,182,.25)}
+  .desktop a.wa:active{background:var(--primary-dark);color:#fff;transform:none;box-shadow:none}
+  .desktop a.wa{padding:14px 26px;background:rgba(255,255,255,.7);border:1px solid var(--primary);color:var(--ink);font-weight:700}
+  .burger{display:none;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px}
+  .menu{display:none}
+  @media(max-width:1150px){.desktop{gap:14px}.desktop a{padding:10px 13px}.desktop a.wa{padding:14px 20px}}
+  @media(max-width:900px){
+    .desktop{display:none}.burger{display:block}
+    header.open .bar{position:relative;z-index:2;background:rgba(255,255,255,.7);border-bottom:1px solid var(--lavender);backdrop-filter:blur(14px);padding-top:16px;padding-bottom:16px}
+    .menu{display:block;position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--bg)}
+    .orb{position:absolute;border-radius:50%}
+    .orb-a{left:0;top:60px;width:280px;height:280px;background:rgba(124,58,237,.7)}
+    .orb-b{left:210px;top:180px;width:180px;height:180px;background:rgba(37,99,235,.7)}
+    .orb-c{left:90px;top:560px;width:220px;height:220px;background:rgba(236,72,153,.7)}
+    .menu-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;height:100%;overflow-y:auto;padding:116px 24px 36px}
+    .menu-divider{display:flex;align-items:center;gap:8px}
+    .menu-divider i{width:56px;height:2px;background:rgba(124,58,237,.6)}
+    .menu-divider b{width:10px;height:10px;border-radius:50%;background:var(--primary)}
+    .menu-label{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--primary)}
+    .menu a{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:342px;padding:18px 24px;border-radius:var(--radius-pill);background:rgba(255,255,255,.4);border:1px solid #fff;backdrop-filter:blur(14px);font-family:var(--font-heading);font-size:20px;font-weight:600;color:var(--ink);text-decoration:none}
+    .menu a :global(svg){color:var(--primary);flex:none}
+    .menu a.active{background:var(--primary);color:#fff}
+    .menu a.active :global(svg){color:#fff}
+    .menu a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .menu-line{width:100%;max-width:342px;height:1px;background:rgba(124,58,237,.2)}
+    .menu a.menu-wa{justify-content:center;gap:9px;width:auto;padding:16px 30px;background:var(--primary);border:0;color:#fff;font-family:var(--font-body);font-size:17px;font-weight:600}
+    .menu a.menu-wa :global(svg){color:#fff}
+    .menu-number{font-size:14px;color:var(--body)}
+    .menu-place{font-size:13px;color:var(--body);text-align:center}
+  }
+</style>

@@ -1,0 +1,36 @@
+@import './fonts.css';
+@import "tailwindcss";
+@theme{
+ --color-primary:#7C3AED; --color-primary-dark:#5B21B6; --color-brand-blue:#2563EB;
+ --color-ink:#1E1B4B; --color-body:#4B5563; --color-bg:#F8F6FF; --color-lavender:#EDE9FE; --color-sky:#DBEAFE;
+ --font-heading:'Roboto Slab',serif; --font-body:'Jost',sans-serif;
+ --radius-card:26px;
+}
+:root{
+ --primary:#7C3AED; --primary-dark:#5B21B6; --blue:#2563EB; --blue-dark:#1D4ED8;
+ --ink:#1E1B4B; --body:#4B5563; --bg:#F8F6FF; --surface:#FFFFFF; --lavender:#EDE9FE; --sky:#DBEAFE;
+ --radius-card:26px; --radius-pill:999px; --space-section:72px; --space-page:64px;
+ --glass:rgba(255,255,255,.4); --glass-border:rgba(255,255,255,.9);
+ --font-heading:'Roboto Slab',serif; --font-body:'Jost',sans-serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font-body);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-heading);color:var(--ink);line-height:1.15;margin:0}
+a{color:inherit} .wrap{max-width:1440px;margin:0 auto;padding:0 var(--space-page)}
+.eyebrow{font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
+.glass{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-card);backdrop-filter:blur(14px)}
+@media(max-width:760px){@import "tailwindcss";
+@theme{
+ --color-primary:#7C3AED; --color-primary-dark:#5B21B6; --color-brand-blue:#2563EB;
+ --color-ink:#1E1B4B; --color-body:#4B5563; --color-bg:#F8F6FF; --color-lavender:#EDE9FE; --color-sky:#DBEAFE;
+ --font-heading:'Roboto Slab',serif; --font-body:'Jost',sans-serif;
+ --radius-card:26px;
+}
+:root{--space-page:20px;--space-section:48px}body{font-size:16px}}
+
+@keyframes float-slow{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.orb{animation:float-slow 9s ease-in-out infinite}
+.orb-slow{animation:float-slow 13s ease-in-out infinite reverse}
+.card-hover{transition:transform .35s ease,box-shadow .35s ease}
+.card-hover:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(91,33,182,.16)}
+@media (prefers-reduced-motion:reduce){.orb,.orb-slow{animation:none}.card-hover{transition:none}}
